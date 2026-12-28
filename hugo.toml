@@ -1,0 +1,96 @@
+baseURL = 'https://andreaswagner.net'
+languageCode = 'en-us'
+title = 'Dr. Andreas Josef Wagner, MBA'
+theme = 'PaperMod'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[params]
+  defaultTheme = "auto"
+  [params.label]
+    text = "Home"
+  ShowFullTextinRSS = true
+  comments = true
+  ShowReadingTime = true
+  ShowBreadCrumbs = true
+  ShowPostNavLinks = true
+  ShowToc = false
+  TocOpen = false
+
+  [params.profileMode]
+    enabled = true
+    title = "Dr. Andreas Josef Wagner, MBA"
+    subtitle = "Semantics & Ontology Engineer · Data & Enterprise Architect · Product Manager for Data-Driven Solutions"
+    imageUrl = "/avatar.png"
+    imageTitle = "Dr. Andreas Josef Wagner, MBA"
+    imageWidth = 160
+    imageHeight = 160
+
+    [[params.profileMode.buttons]]
+      name = "Bio"
+      url = "/cv/"
+
+    [[params.profileMode.buttons]]
+      name = "Blog"
+      url = "/posts/"
+
+    [[params.profileMode.buttons]]
+      name = "Contact"
+      url = "/contact/"
+
+  [[params.socialIcons]]
+    name = "linkedin"
+    url = "https://linkedin.com"
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com"
+
+  [[params.socialIcons]]
+    name = "rss"
+    url = "/posts/index.xml"
+
+[menus]
+  [[menus.main]]
+    name = 'Blog'
+    pageRef = '/posts'
+    weight = 10
+  [[menus.main]]
+    name = 'Bio'
+    pageRef = '/cv'
+    weight = 20
+  [[menus.main]]
+    name = 'Subscribe'
+    pageRef = '/subscribe'
+    weight = 25
+  [[menus.main]]
+    name = 'Contact'
+    pageRef = '/contact'
+    weight = 30
+  [[menus.footer]]
+    name = 'Imprint'
+    pageRef = '/imprint'
+    weight = 10
+  [[menus.footer]]
+    name = 'Privacy'
+    pageRef = '/privacy'
+    weight = 20
+
+  [[menus.footer]]
+    name = 'Imprint'
+    pageRef = '/imprint'
+    weight = 10
+  [[menus.footer]]
+    name = 'Privacy'
+    pageRef = '/privacy'
+    weight = 20
+
+[[cascade]]
+  [cascade.params]
+    showToc = true
+  [cascade._target]
+    kind = 'page'
+    path = '/posts/**'

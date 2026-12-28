@@ -1,0 +1,30 @@
+<footer class="footer">
+  <span>&copy; {{ now.Year }} <a href="{{ "" | absLangURL }}">{{ site.Title }}</a></span>
+  <span>&middot;</span>
+  <span><a href="/imprint/">Imprint</a></span>
+  <span>&middot;</span>
+  <span><a href="/privacy/">Privacy</a></span>
+  <span>&middot;</span>
+  <span><a href="/blog-principles/">Blog Principles</a></span>
+  <span>&middot;</span>
+  <span>
+    Powered by
+    <a href="https://gohugo.io" rel="noopener noreferrer" target="_blank">Hugo</a> &amp;
+    <a href="https://github.com" rel="noopener" target="_blank">PaperMod</a>
+  </span>
+</footer>
+
+<script>
+  const themeToggle = document.getElementById("theme-toggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      if (document.body.className.includes("dark")) {
+        document.body.classList.remove('dark');
+        localStorage.setItem("pref-theme", 'light');
+      } else {
+        document.body.classList.add('dark');
+        localStorage.setItem("pref-theme", 'dark');
+      }
+    });
+  }
+</script>

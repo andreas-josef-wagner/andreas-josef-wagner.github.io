@@ -1,0 +1,175 @@
+{{- define "main" }}
+
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- if .Description }}
+  <div class="post-description">{{ .Description | markdownify }}</div>
+  {{- end }}
+</header>
+
+<div class="blog-controls">
+  <input type="search" id="blog-search" placeholder="Search articles by keyword, tag, or topic..." aria-label="Search blog posts">
+  <div class="category-pills" id="category-pills">
+    <button type="button" class="cat-pill active" data-category="all">All Categories</button>
+    {{- range $name, $taxonomy := .Site.Taxonomies.categories }}
+    <button type="button" class="cat-pill" data-category="{{ $name | urlize }}">{{ $name | title }} ({{ len $taxonomy }})</button>
+    {{- end }}
+  </div>
+</div>
+
+<p id="no-results-msg" style="display:none; color: var(--secondary); margin: 1.5rem 0;">No articles match your search filter.</p>
+
+{{- $allPosts := where .Site.RegularPages "Section" "posts" -}}
+{{- $pinned := where $allPosts "Params.pinned" true -}}
+
+{{- if gt (len $pinned) 0 }}
+<section class="blog-section" data-section="pinned">
+  <h2 class="blog-group-heading">Pinned</h2>
+  {{- range $pinned }}
+  {{- $cats := slice -}}
+  {{- range .Params.categories }}{{ $cats = $cats | append (. | urlize) }}{{ end -}}
+  <article class="post-entry blog-card pinned-card"
+           data-pinned="true"
+           data-categories="{{ delimit $cats "," }}"
+           data-search="{{ lower (printf "%s %s %s %s" .Title .Summary (delimit (.Params.tags | default slice) " ") (delimit (.Params.categories | default slice) " ")) }}">
+    <header class="entry-header">
+      <div class="card-badges">
+        <span class="badge-pinned">Pinned</span>
+        {{- range .Params.categories }}
+        <span class="badge-cat">{{ . }}</span>
+        {{- end }}
+      </div>
+      <h2>{{ .Title }}</h2>
+    </header>
+    {{- if .Summary }}
+    <div class="entry-content"><p>{{ .Summary | plainify }}</p></div>
+    {{- end }}
+    <footer class="entry-footer">
+      {{- partial "post_meta.html" . -}}
+    </footer>
+    <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+  </article>
+  {{- end }}
+</section>
+{{- end }}
+
+{{- range $catName, $catPages := .Site.Taxonomies.categories }}
+{{- $catSlug := $catName | urlize -}}
+<section class="blog-section category-group" data-category-group="{{ $catSlug }}">
+  <h2 class="blog-group-heading">{{ $catName | title }}</h2>
+  {{- range $catPages.Pages.ByDate.Reverse }}
+  {{- $cats := slice -}}
+  {{- range .Params.categories }}{{ $cats = $cats | append (. | urlize) }}{{ end -}}
+  <article class="post-entry blog-card"
+           data-categories="{{ delimit $cats "," }}"
+           data-search="{{ lower (printf "%s %s %s %s" .Title .Summary (delimit (.Params.tags | default slice) " ") (delimit (.Params.categories | default slice) " ")) }}">
+    <header class="entry-header">
+      <div class="card-badges">
+        {{- if .Params.pinned }}<span class="badge-pinned">Pinned</span>{{ end }}
+        {{- range .Params.tags }}
+        <span class="badge-tag">#{{ . }}</span>
+        {{- end }}
+      </div>
+      <h2>{{ .Title }}</h2>
+    </header>
+    {{- if .Summary }}
+    <div class="entry-content"><p>{{ .Summary | plainify }}</p></div>
+    {{- end }}
+    <footer class="entry-footer">
+      {{- partial "post_meta.html" . -}}
+    </footer>
+    <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+  </article>
+  {{- end }}
+</section>
+{{- end }}
+
+<nav class="blog-pagination" id="blog-pagination" style="display:none; justify-content:space-between; align-items:center; margin-top:2rem; padding-top:1rem; border-top:1px solid var(--border);">
+  <button type="button" class="cat-pill" id="prev-page">&larr; Newer</button>
+  <span id="page-info" style="font-size:0.85rem; color:var(--secondary);"></span>
+  <button type="button" class="cat-pill" id="next-page">Older &rarr;</button>
+</nav>
+
+<script>
+(function () {
+  const PAGE_SIZE = 6;
+  const searchInput = document.getElementById('blog-search');
+  const pills = document.querySelectorAll('.cat-pill[data-category]');
+  const allCards = Array.from(document.querySelectorAll('.blog-card'));
+  const groups = document.querySelectorAll('.blog-section');
+  const noResults = document.getElementById('no-results-msg');
+  const nav = document.getElementById('blog-pagination');
+  const prevBtn = document.getElementById('prev-page');
+  const nextBtn = document.getElementById('next-page');
+  const pageInfo = document.getElementById('page-info');
+
+  let activeCat = 'all';
+  let currentPage = 1;
+
+  function render() {
+    const query = searchInput.value.trim().toLowerCase();
+    const matchedRegular = [];
+
+    allCards.forEach(card => {
+      const cats = (card.dataset.categories || '').split(',');
+      const text = card.dataset.search || '';
+      const matchesCat = activeCat === 'all' || cats.includes(activeCat);
+      const matchesQuery = !query || text.includes(query);
+
+      if (!matchesCat || !matchesQuery) {
+        card.style.display = 'none';
+      } else if (card.dataset.pinned === 'true') {
+        card.style.display = '';
+      } else {
+        matchedRegular.push(card);
+      }
+    });
+
+    const totalPages = Math.max(1, Math.ceil(matchedRegular.length / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const end = start + PAGE_SIZE;
+
+    matchedRegular.forEach((card, idx) => {
+      card.style.display = (idx >= start && idx < end) ? '' : 'none';
+    });
+
+    let anyVisible = false;
+    groups.forEach(group => {
+      const visibleInGroup = group.querySelectorAll('.blog-card:not([style*="display: none"])').length;
+      group.style.display = visibleInGroup > 0 ? '' : 'none';
+      if (visibleInGroup > 0) anyVisible = true;
+    });
+
+    noResults.style.display = anyVisible ? 'none' : 'block';
+
+    if (matchedRegular.length > PAGE_SIZE) {
+      nav.style.display = 'flex';
+      pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage === totalPages;
+    } else {
+      nav.style.display = 'none';
+    }
+  }
+
+  searchInput.addEventListener('input', () => { currentPage = 1; render(); });
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeCat = pill.dataset.category;
+      currentPage = 1;
+      render();
+    });
+  });
+
+  prevBtn.addEventListener('click', () => { if (currentPage > 1) { currentPage--; render(); window.scrollTo({top: 0, behavior: 'smooth'}); } });
+  nextBtn.addEventListener('click', () => { currentPage++; render(); window.scrollTo({top: 0, behavior: 'smooth'}); });
+
+  render();
+})();
+</script>
+
+{{- end }}

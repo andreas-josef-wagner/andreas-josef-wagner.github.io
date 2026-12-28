@@ -1,0 +1,336 @@
+:root {
+  --accent: #0284c7;
+  --accent-soft: rgba(2, 132, 199, 0.1);
+}
+
+.dark {
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+}
+
+/* Profile homepage polish */
+.profile .profile_inner img {
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: transform 0.25s ease;
+}
+
+.profile .profile_inner img:hover {
+  transform: scale(1.03);
+}
+
+.profile .buttons .button {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.profile .buttons .button:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+/* Section headings with subtle accent indicator */
+.post-content h2 {
+  margin-top: 2.3rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.post-content h2::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 1.1em;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.post-content h3 {
+  margin-top: 1.5rem;
+}
+
+/* Meeting cards grid on Contact page */
+.meeting-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.meeting-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.meeting-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.meeting-tag {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  margin-bottom: 0.6rem;
+}
+
+.meeting-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--primary);
+  margin-bottom: 0.35rem;
+}
+
+.meeting-desc {
+  font-size: 0.88rem;
+  color: var(--secondary);
+  line-height: 1.45;
+}
+
+/* Clean form styling */
+.post-content form {
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1.25rem 0 2.25rem;
+}
+
+.post-content form p {
+  margin-bottom: 1.1rem;
+}
+
+.post-content form input[type="text"],
+.post-content form input[type="email"],
+.post-content form select,
+.post-content form textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  margin-top: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--theme);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.15s ease;
+}
+
+.post-content form input:focus,
+.post-content form select:focus,
+.post-content form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.post-content form button[type="submit"] {
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.4rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.post-content form button[type="submit"]:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Replace heavy boxy post-nav with a clean, subtle link bar */
+.paginav {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  padding: 1.25rem 0 0 !important;
+  margin-top: 2rem !important;
+  gap: 1.5rem;
+}
+
+.paginav a {
+  padding: 0.4rem 0 !important;
+  border-radius: 0 !important;
+  transition: color 0.15s ease;
+}
+
+.paginav a:hover {
+  background: transparent !important;
+  color: var(--accent) !important;
+}
+
+.paginav .title {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+/* Match top-left "Home" label typography to main navigation links */
+.logo a {
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+}
+
+.logo a:hover {
+  color: var(--accent) !important;
+}
+
+/* Blog overview controls: search & category pills */
+.blog-controls {
+  margin: 1.25rem 0 2rem;
+}
+
+#blog-search {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--entry);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  margin-bottom: 0.85rem;
+  transition: border-color 0.15s ease;
+}
+
+#blog-search:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cat-pill {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--entry);
+  color: var(--secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cat-pill:hover,
+.cat-pill.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Blog section headings & card badges */
+.blog-group-heading {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 2rem 0 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.blog-group-heading::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 1em;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.pinned-card {
+  border-left: 3px solid var(--accent) !important;
+}
+
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.badge-pinned,
+.badge-cat,
+.badge-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 5px;
+}
+
+.badge-pinned {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.badge-cat {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge-tag {
+  background: var(--code-bg);
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+/* Welcome block below homepage profile buttons */
+.home-welcome-content {
+  max-width: 680px;
+  margin: 2rem auto 0;
+  text-align: left;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--content);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.4rem 1.6rem;
+}
+
+.home-welcome-content ul {
+  margin: 0.85rem 0 1rem 1.25rem;
+}
+
+.home-welcome-content li {
+  margin-bottom: 0.45rem;
+}
+
+.home-welcome-content em {
+  display: block;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--secondary);
+}
