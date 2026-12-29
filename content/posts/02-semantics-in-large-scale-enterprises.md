@@ -1,7 +1,7 @@
 ---
 title: "How to Bring Semantics Into a Large-Scale Enterprise With Legacy LoB Systems"
 date: 2026-12-26T11:00:00+01:00
-draft: false
+draft: true
 categories: ["Enterprise & Data Architecture"]
 tags: ["Semantic Web", "Enterprise Architecture", "Data Architecture", "Data Mesh", "Knowledge Graphs"]
 summary: "Three practical architectural patterns for introducing ontologies and shared semantics into brownfield landscapes dominated by Line-of-Business legacy systems."
